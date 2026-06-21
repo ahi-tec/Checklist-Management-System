@@ -1,9 +1,9 @@
-<div align="center">
-
 # ChecklistApp
 
-**Hệ thống quản lý checklist định kỳ cho doanh nghiệp**
+> Hệ thống quản lý biểu kiểm tra định kỳ dành cho doanh nghiệp — xây dựng trên ASP.NET Core 8 MVC.
 
+<div align="center">
+  
 ![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)
 ![SQL Server](https://img.shields.io/badge/SQL%20Server-2019%2B-CC2927?logo=microsoftsqlserver)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap)
@@ -13,148 +13,259 @@
 
 ---
 
-## Giới thiệu
+## Mục lục
 
-**ChecklistApp** là ứng dụng web quản lý checklist định kỳ dành cho môi trường sản xuất và dịch vụ. Hệ thống tự động lập lịch các lần thực hiện kiểm tra, thu thập dữ liệu từ Inspector, phát hiện bất thường, theo dõi khắc phục và thực thi quy trình phê duyệt — tất cả trong một nền tảng tập trung theo phòng ban.
-
-Ứng dụng được xây dựng trên **ASP.NET Core 8 MVC**, sử dụng **Entity Framework Core 8** và triển khai trên **IIS**. Kiểm soát truy cập dựa trên **ASP.NET Core Identity** với 5 cấp vai trò.
-
----
-
-## Tính năng
-
-### Quản lý Template Checklist
-
-- Tạo và quản lý template checklist theo **6 tần suất**: Daily, Weekly, Monthly, Quarterly, Semi-Annual, Annual
-- Cấu hình hạng mục kiểm tra với **6 kiểu giá trị**: Text, Number, Dropdown, Date, OK/NG, Yes/No
-- Hạng mục kiểu Number hỗ trợ **giới hạn tiêu chuẩn** (min/max với toán tử `>`, `>=`, `<`, `<=`) để phát hiện bất thường tự động
-- Quản lý nhiều **mục tiêu** (targets) trên cùng một template — ví dụ: nhiều máy móc, vị trí, ca làm việc
-- Phân công nhân sự với 3 vai trò: **Inspector** (nhập liệu), **Approver** (phê duyệt), **Editor** (chỉnh sửa)
-- Hạng mục và mục tiêu hỗ trợ **thời gian hiệu lực** (`Effective From / To`) để quản lý thay đổi theo tháng
-
-### Lập lịch & Theo dõi Occurrence
-
-- Tự động tạo **occurrence** (lần thực hiện) theo lịch template
-- Loại trừ **ngày nghỉ lễ** (toàn công ty hoặc riêng phòng ban) khỏi lịch tần suất Daily
-- Trạng thái occurrence: `Pending` → `In Progress` → `Completed` / `Overdue`
-- Hỗ trợ đánh dấu **Exempted** (miễn trừ) khi không cần thực hiện
-- **Calendar view** trực quan theo tháng với mã màu trạng thái
-
-### Nhập liệu & Phát hiện bất thường
-
-- Giao diện nhập liệu theo từng target trong mỗi occurrence
-- Hỗ trợ **lưu nháp** (Draft) và **nộp chính thức** (Submit)
-- Phát hiện **giá trị bất thường** tự động theo giới hạn tiêu chuẩn định nghĩa sẵn
-- Dữ liệu bị **khóa** sau khi phê duyệt, ngăn chỉnh sửa trái phép
-
-### Khắc phục bất thường (Correction Evidence)
-
-- Tạo bằng chứng khắc phục cho từng giá trị bất thường
-- Đính kèm **file tài liệu / hình ảnh** làm bằng chứng
-- Theo dõi trạng thái: `Open` → `Corrected`
-- Phê duyệt bị chặn cho đến khi tất cả bất thường được xử lý hoàn toàn
-
-### Luồng Phê duyệt
-
-- Hai chế độ phê duyệt: **Monthly** (cho Daily/Weekly) và **Occurrence** (cho Monthly trở lên)
-- Dashboard tổng hợp tất cả checklist đang chờ và lịch sử phê duyệt
-- Badge **Ready / Blocked** với chi tiết các vấn đề còn tồn đọng
-- Vòng đời: `Pending` → `Approved` / `Rejected` → `Pending` (tạo lại)
-- Hiển thị tiến độ: số occurrence dự kiến / đã hoàn thành / được miễn trừ
-
-### Báo cáo & Xuất dữ liệu
-
-| Báo cáo | Nội dung |
-|---|---|
-| Completion | Tỷ lệ hoàn thành theo template và tháng |
-| Abnormal Values | Danh sách giá trị bất thường, người nhập, trạng thái |
-| Correction Evidence | Tình trạng xử lý bất thường |
-| Approval Status | Trạng thái phê duyệt tổng hợp |
-| Entry Detail | Chi tiết từng lần nhập liệu theo target |
-
-Tất cả báo cáo hỗ trợ **xuất CSV**, lọc theo phòng ban / template / target / tháng-năm.
-
-### Thông báo Email tự động
-
-| Loại | Mô tả | Người nhận |
-|---|---|---|
-| Checklist Overdue | Occurrence quá hạn chưa hoàn thành | Inspector của template |
-| Checklist Due Soon | Sắp đến hạn trong N ngày (cấu hình được) | Inspector của template |
-| Approval Overdue | Phê duyệt chậm trễ quá N ngày | Approver của template |
-
-SMTP cấu hình qua giao diện admin, hỗ trợ internal relay và external (Gmail, Office 365).
-
-### Quản trị hệ thống
-
-- **Phân quyền 5 cấp**: SuperAdmin · DepartmentAdmin · DepartmentSupervisor · Inspector · Viewer
-- Quản lý phòng ban, người dùng, phân công phòng ban
-- Quản lý ngày nghỉ lễ toàn công ty hoặc riêng phòng ban
-- **Audit log** tự động ghi nhận mọi thao tác thay đổi dữ liệu
-- Cấu hình SMTP và thông báo trực tiếp từ giao diện (không cần sửa file cấu hình)
+- [1. Giới thiệu](#1-giới-thiệu)
+- [2. Tính năng](#2-tính-năng)
+- [3. Cài đặt](#3-cài-đặt)
+- [4. Hướng dẫn sử dụng](#4-hướng-dẫn-sử-dụng)
 
 ---
 
-## Công nghệ sử dụng
+## 1. Giới thiệu
+
+**ChecklistApp** là ứng dụng web giúp doanh nghiệp quản lý các biểu kiểm tra định kỳ theo phòng ban. Hệ thống hỗ trợ toàn bộ vòng đời của một biểu kiểm tra: từ **cấu hình mẫu** → **phân công thực hiện** → **nhập kết quả** → **phát hiện bất thường** → **khắc phục** → **phê duyệt** → **báo cáo**.
+
+### Tech Stack
 
 | Thành phần | Công nghệ |
 |---|---|
-| Backend | ASP.NET Core 8 MVC |
-| ORM | Entity Framework Core 8 (Code-First, Migration) |
-| Database | SQL Server 2019+ |
-| Authentication | ASP.NET Core Identity |
-| Frontend | Bootstrap 5.3, Bootstrap Icons 1.11 |
-| Background Jobs | IHostedService (built-in .NET) |
-| Deployment | IIS 10 + ASP.NET Core Hosting Bundle |
+| Backend | ASP.NET Core 8 MVC, EF Core 8, ASP.NET Core Identity |
+| Database | SQL Server 2017+ |
+| Frontend | Bootstrap 5.3, Bootstrap Icons 1.11.3 |
+| Hosting | IIS (Windows Server) |
+| Timezone | UTC+7 — SE Asia Standard Time |
+
+### Vai trò người dùng
+
+| Role | Quyền hạn |
+|---|---|
+| `SuperAdmin` | Toàn quyền hệ thống |
+| `DepartmentAdmin` | Quản trị, nhập liệu, chỉnh sửa, phê duyệt trong phòng |
+| `DepartmentSupervisor` | Nhập liệu, chỉnh sửa, phê duyệt trong phòng |
+| `Inspector` | Nhập liệu biểu kiểm tra được phân công |
+| `Viewer` | Chỉ xem (mặc định khi tạo user mới) |
 
 ---
 
-## Cài đặt nhanh
+## 2. Tính năng
 
-```bash
-# 1. Tạo database SQL Server và cập nhật ConnectionString
-# 2. Publish ứng dụng
+### 🏢 Quản lý tổ chức
+- Quản lý phòng ban (tạo, sửa, kích hoạt/vô hiệu hóa)
+- Quản lý người dùng với tìm kiếm theo tên/username/email
+- Phân công user vào phòng ban (multi-select, lọc user chưa thuộc phòng)
+- Quản lý vai trò (Roles) trực tiếp từ màn hình Users
+- Hiển thị role bằng badge màu trên danh sách user
 
-cd ChecklistApp.Web
-dotnet publish -c Release -o ./publish
+### 📋 Biểu mẫu kiểm tra (Templates)
+- **6 tần suất:** Hàng ngày, Hàng tuần, Hàng tháng, Hàng quý, Nửa năm, Hàng năm
+- **6 kiểu mục kiểm tra:** Text, Number (với tiêu chuẩn min/max), Dropdown, Date, OK/NG, Yes/No
+- Quản lý đối tượng kiểm tra (Targets): nhiều target/biểu mẫu
+- Cấu hình ngày hiệu lực (EffectiveFromMonth/ToMonth) để thay đổi theo thời gian
+- Snapshot bảo toàn lịch sử dữ liệu khi thay đổi cấu hình
+- Phân công người phụ trách: Inspector (giới hạn nhập liệu), Approver (người duyệt), Editor (cho phép sửa)
 
-# 3. Sao chép publish/ vào thư mục IIS
-# 4. Tạo Application Pool (No Managed Code) và Website trên IIS
-# 5. Khởi động — migration và seed data chạy tự động lần đầu
+### 📅 Lịch và Occurrence
+- Giao diện lịch tháng hiển thị trạng thái từng lần thực hiện
+- Trạng thái: Pending / InProgress / Completed / Exempted / Overdue
+- Tích hợp ngày nghỉ (toàn công ty hoặc theo phòng ban)
+- Tự động tạo occurrence theo lịch cấu hình
 
-# Tài khoản mặc định:
-#   Email:    admin@checklist.local
-#   Password: Admin@123456
-```
+### ✏️ Nhập liệu
+- Nhập kết quả theo từng target và mục kiểm tra
+- Tự động phát hiện và đánh dấu giá trị bất thường
+- Lưu nháp (Draft) hoặc hoàn thành (Completed)
+- Mark Exempted với lý do
 
-> **Bắt buộc**: Đổi mật khẩu ngay sau lần đăng nhập đầu tiên.
+### 🔧 Bằng chứng khắc phục
+- Ghi nhận người phụ trách, ghi chú, file đính kèm (≤10 MB)
+- Trạng thái: Open → InProgress → Corrected
 
-Xem [tài liệu chi tiết](https://chkms.readme.io/) để biết hướng dẫn cài đặt IIS, cấu hình SMTP và hướng dẫn sử dụng đầy đủ.
+### ✅ Phê duyệt
+- 2 phạm vi: theo tháng (MonthlyPeriod) hoặc theo occurrence
+- Approve / Reject (kèm comment) / Revoke (thu hồi)
+- Cấu hình Approver per-template; fallback về DepartmentAdmin nếu chưa cấu hình
+- Audit log cho mọi hành động phê duyệt
+
+### 📊 Báo cáo (+ Xuất CSV)
+| Báo cáo | Mô tả |
+|---|---|
+| Completion | Tỉ lệ hoàn thành theo phòng/mẫu/thời gian |
+| Abnormal Values | Danh sách giá trị bất thường |
+| Correction Evidence | Trạng thái xử lý bất thường |
+| Approval Status | Tổng quan Pending/Approved/Rejected |
+| Entry Detail | Toàn bộ giá trị nhập theo occurrence và target |
+
+### 🔔 Thông báo email tự động
+- Checklist Overdue: occurrence quá hạn chưa hoàn thành
+- Checklist Due Soon: N ngày trước ngày đến hạn
+- Approval Overdue: approval Pending quá hạn
+- Cấu hình: bật/tắt, giờ chạy, số ngày trước hạn; mỗi loại gửi tối đa 1 lần/ngày
 
 ---
 
-## Kiến trúc
+## 3. Cài đặt
+
+### 3.1 Yêu cầu
+
+- Windows Server 2019+ (hoặc Windows 10/11)
+- [.NET 8 ASP.NET Core Hosting Bundle](https://dotnet.microsoft.com/download/dotnet/8.0)
+- SQL Server 2017+ (hoặc SQL Server Express)
+- IIS 10+ với ASP.NET Core Module V2
+
+### 3.2 Chuẩn bị database
+
+```sql
+CREATE DATABASE ChecklistAppDb;
+```
+
+Với SQL authentication:
+```sql
+CREATE LOGIN checklist_user WITH PASSWORD = 'YourStrongPassword!';
+USE ChecklistAppDb;
+CREATE USER checklist_user FOR LOGIN checklist_user;
+ALTER ROLE db_owner ADD MEMBER checklist_user;
+```
+
+### 3.3 Deploy lên IIS
+
+**1. Copy file:**
+```
+Copy file chương trình →  C:\inetpub\ChecklistApp\
+```
+
+**2. Tạo file cấu hình production** `C:\inetpub\ChecklistApp\appsettings.Production.json`:
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=YOUR_SERVER;Database=ChecklistAppDb;User Id=YOUR_USER;Password=YOUR_PASSWORD;TrustServerCertificate=True;MultipleActiveResultSets=true"
+  }
+}
+```
+
+> ⚠️ File này **không nằm trong publish output**. Giữ lại qua mỗi lần cập nhật, không xóa khi copy file mới.
+
+**3. Tạo Application Pool trong IIS:**
+- Name: `ChecklistApp`
+- .NET CLR Version: **No Managed Code**
+
+**4. Tạo Website/Application:**
+- Physical Path: `C:\inetpub\ChecklistApp`
+- Application Pool: `ChecklistApp`
+
+**5. Cấp quyền:**
+```cmd
+icacls "C:\inetpub\ChecklistApp" /grant "IIS AppPool\ChecklistApp:(OI)(CI)RX"
+icacls "C:\inetpub\ChecklistApp\uploads" /grant "IIS AppPool\ChecklistApp:(OI)(CI)M"
+icacls "C:\inetpub\ChecklistApp\DataProtection-Keys" /grant "IIS AppPool\ChecklistApp:(OI)(CI)M"
+```
+
+### 3.4 Cấu hình `appsettings.json`
+
+| Key | Mô tả | Mặc định |
+|---|---|---|
+| `BusinessTimeZone` | Windows Timezone ID | `SE Asia Standard Time` |
+| `SeedAdmin.UserName` | Username admin khởi tạo | `admin` |
+| `SeedAdmin.Password` | Mật khẩu admin (đổi ngay sau đăng nhập đầu) | `Admin@123456` |
+| `Upload.MaxAttachmentSizeMB` | Giới hạn kích thước file đính kèm | `10` |
+| `Upload.UploadRootPath` | Thư mục lưu file upload | `uploads` |
+
+### 3.5 Khởi động lần đầu
+
+1. Start Application Pool `ChecklistApp`
+2. Truy cập ứng dụng — hệ thống tự động:
+   - Chạy migration tạo schema database
+   - Tạo 5 roles mặc định
+   - Tạo tài khoản admin theo `SeedAdmin`
+   - Tạo cấu hình thông báo mặc định (tắt)
+3. Đăng nhập và **đổi mật khẩu admin ngay**
+
+### 3.6 Cập nhật phiên bản
 
 ```
-ChecklistApp.Web/
-├── Controllers/                 # 15 MVC Controllers
-├── Models/
-│   ├── Domain/                  # EF Core entities
-│   ├── Enums/                   # Enum definitions
-│   └── ViewModels/              # View-specific models
-├── Services/                    # Business logic
-│   ├── ChecklistApprovalService # Phê duyệt (batch N+1 optimized)
-│   ├── ChecklistEntryService    # Nhập liệu (TOCTOU-safe transactions)
-│   ├── ReminderService          # Logic gửi email thông báo
-│   └── ScheduleService          # Tạo lịch occurrence
-├── Data/
-│   ├── ApplicationDbContext.cs
-│   ├── Migrations/
-│   └── SeedData.cs
-└── Views/                       # Razor views (Bootstrap 5)
+1. Stop Application Pool
+2. Copy file chương trình → C:\inetpub\ChecklistApp\  (giữ appsettings.Production.json)
+3. Start Application Pool  →  migration tự động chạy
 ```
 
 ---
 
-## License
+## 4. Hướng dẫn sử dụng
 
-MIT License
+### 4.1 Thiết lập ban đầu (SuperAdmin)
+
+```
+1. Administration → Departments       → Tạo phòng ban
+2. Administration → Users             → Tạo user (tự gán Viewer)
+3. Administration → Users → [User] → Roles  → Gán role phù hợp
+4. Administration → User Assignments  → Phân công user vào phòng
+5. System → SMTP Settings             → Cấu hình email (nếu cần)
+6. System → Notification Settings     → Bật thông báo (nếu cần)
+```
+
+### 4.2 Tạo biểu mẫu (DepartmentAdmin / SuperAdmin)
+
+```
+Checklists → Templates → + New Template
+  ├─ Nhập tên, mô tả, chọn phòng ban
+  ├─ Chọn tần suất và cấu hình ngày/thứ
+  └─ Đặt ngày bắt đầu hiệu lực
+
+→ [Template] → Items → + Add Item
+  ├─ Chọn kiểu: Text / Number / Dropdown / Date / OK/NG / Yes/No
+  ├─ Cấu hình tiêu chuẩn (Number: min/max; Dropdown: giá trị bất thường)
+  └─ Đánh dấu Required nếu cần
+
+→ [Template] → Targets → + Add Target
+  └─ Nhập mã, tên đối tượng
+
+→ [Template] → Responsible Users → Assign  (tùy chọn)
+  └─ Inspector / Approver / Editor
+```
+
+### 4.3 Nhập liệu (Inspector / Supervisor / Admin)
+
+```
+Checklists → Templates → [Template] → Calendar
+  └─ Nhấn vào ngày → mở trang nhập liệu
+       ├─ Nhập giá trị từng mục (bất thường tự đánh dấu đỏ)
+       ├─ Save Draft  →  lưu tạm
+       └─ Complete    →  hoàn thành target
+```
+
+### 4.4 Xử lý bất thường
+
+```
+Từ entry bất thường → Add Evidence
+  ├─ Nhập người phụ trách, ghi chú, đính kèm file
+  ├─ Trạng thái: Open → InProgress → Corrected
+  └─ Save
+```
+
+### 4.5 Phê duyệt
+
+```
+Checklists → Approvals → [Chọn biểu mẫu + tháng]
+  ├─ Approve  (comment tùy chọn)
+  ├─ Reject   (bắt buộc nhập lý do)
+  └─ Revoke   (thu hồi sau khi đã duyệt)
+```
+
+### 4.6 Báo cáo
+
+```
+Reports → [Loại báo cáo]
+  ├─ Đặt bộ lọc: Phòng ban, Biểu mẫu, Khoảng thời gian
+  ├─ Apply Filter → xem kết quả phân trang
+  └─ Export CSV   → tải toàn bộ dữ liệu
+```
+
+---
+
+## Lưu ý vận hành
+
+| Mục | Ghi chú |
+|---|---|
+| **Sao lưu** | Database + thư mục `uploads/` + `appsettings.Production.json` |
+| **File đính kèm** | Lưu trong `uploads/` — không nằm trong database |
+| **Lịch sử dữ liệu** | Snapshot bảo toàn config cũ trong dữ liệu đã nhập khi thay đổi Items/Targets |
