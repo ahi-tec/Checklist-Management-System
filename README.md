@@ -34,7 +34,6 @@
 | Database | SQL Server 2017+ |
 | Frontend | Bootstrap 5.3, Bootstrap Icons 1.11.3 |
 | Hosting | IIS (Windows Server) |
-| Timezone | UTC+7 — SE Asia Standard Time |
 
 ### Vai trò người dùng
 
