@@ -133,7 +133,7 @@ ALTER ROLE db_owner ADD MEMBER checklist_user;
 Copy file chương trình →  C:\inetpub\ChecklistApp\
 ```
 
-**2. Tạo file cấu hình production** `C:\inetpub\ChecklistApp\appsettings.Production.json`:
+**2. Tạo file cấu hình production** `C:\inetpub\ChecklistApp\appsettings.json`:
 ```json
 {
   "ConnectionStrings": {
@@ -183,7 +183,7 @@ icacls "C:\inetpub\ChecklistApp\DataProtection-Keys" /grant "IIS AppPool\Checkli
 
 ```
 1. Stop Application Pool
-2. Copy file chương trình → C:\inetpub\ChecklistApp\  (giữ appsettings.Production.json)
+2. Copy file chương trình → C:\inetpub\ChecklistApp\  (giữ appsettings.json)
 3. Start Application Pool  →  migration tự động chạy
 ```
 
@@ -265,6 +265,6 @@ Reports → [Loại báo cáo]
 
 | Mục | Ghi chú |
 |---|---|
-| **Sao lưu** | Database + thư mục `uploads/` + `appsettings.Production.json` |
+| **Sao lưu** | Database + thư mục `uploads/` + `appsettings.json` |
 | **File đính kèm** | Lưu trong `uploads/` — không nằm trong database |
 | **Lịch sử dữ liệu** | Snapshot bảo toàn config cũ trong dữ liệu đã nhập khi thay đổi Items/Targets |
