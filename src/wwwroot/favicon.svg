@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Background rounded square -->
+  <rect width="32" height="32" rx="6" fill="#0d6efd"/>
+  <!-- Checklist lines -->
+  <rect x="13" y="8" width="12" height="2.5" rx="1.2" fill="white" opacity="0.9"/>
+  <rect x="13" y="14.5" width="12" height="2.5" rx="1.2" fill="white" opacity="0.9"/>
+  <rect x="13" y="21" width="9" height="2.5" rx="1.2" fill="white" opacity="0.9"/>
+  <!-- Checkmarks -->
+  <polyline points="7,10 9.5,12.5 13,8" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="7,16.5 9.5,19 13,14.5" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Last item circle (pending) -->
+  <circle cx="9.5" cy="22.25" r="2.2" fill="none" stroke="white" stroke-width="1.8" opacity="0.7"/>
+</svg>
