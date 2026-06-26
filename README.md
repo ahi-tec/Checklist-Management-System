@@ -11,14 +11,7 @@
 
 </div>
 
----
-
-## Mục lục
-
-- [1. Giới thiệu](#1-giới-thiệu)
-- [2. Tính năng](#2-tính-năng)
-- [3. Cài đặt](#3-cài-đặt)
-- [4. Hướng dẫn sử dụng](#4-hướng-dẫn-sử-dụng)
+👉 [https://www.ahitec.com/p/phan-mem-quan-ly-thiet-bi-it.html](https://www.ahitec.com/p/checklist-management-system-phan-mem.html)
 
 ---
 
